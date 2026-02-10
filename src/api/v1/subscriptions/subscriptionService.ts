@@ -231,8 +231,8 @@ export class SubscriptionService {
         customer: customerId,
         mode: 'subscription',
         line_items: lineItems,
-        success_url: `${frontendUrl}/subscription/success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${frontendUrl}/subscription/cancel`,
+        success_url: `${frontendUrl}/subscription?status=success&session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${frontendUrl}/subscription?status=canceled`,
         metadata: {
           orgId,
           userId,
