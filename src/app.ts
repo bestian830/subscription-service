@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { env } from './config/env';
 import { errorHandler } from './middleware/errorHandler';
+import { checkDatabaseHealth } from './infra/prisma.js';
 import catalogRoutes from './api/v1/catalog/catalogRoutes.js';
 import subscriptionRoutes from './api/v1/subscriptions/subscriptionRoutes.js';
 import planRoutes from './api/v1/admin/plans/planRoutes.js';
@@ -33,7 +34,12 @@ export function createApp(): express.Application {
   app.use(express.urlencoded({ extended: true }));
 
   // 健康检查
-  app.get('/health', (req, res) => {
+  app.get('/health', async (req, res) => {
+    const dbHealthy = await checkDatabaseHealth();
+    if (!dbHealthy) {
+      res.status(503).json({ status: 'unhealthy', service: 'subscription-service' });
+      return;
+    }
     res.json({
       status: 'ok',
       service: 'subscription-service',
