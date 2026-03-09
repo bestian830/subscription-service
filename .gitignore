@@ -180,3 +180,6 @@ jest.config.js
 scripts/deploy.sh
 
 .env.example
+
+# 本地文档目录（不提交）
+doc/
